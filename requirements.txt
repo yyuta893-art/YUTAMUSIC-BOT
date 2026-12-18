@@ -1,0 +1,8 @@
+
+kurigram
+py-tgcalls
+yt-dlp
+python-dotenv
+aiohttp
+aiofiles
+requests
