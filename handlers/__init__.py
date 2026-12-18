@@ -7,6 +7,7 @@ from .start import register_start_handler
 from .help import register_help_handler
 from .ping import register_ping_handler
 from .buttons import register_button_handler
+from .music import register_music_handlers
 
 
 def register_handlers(app):
@@ -15,5 +16,6 @@ def register_handlers(app):
     register_help_handler(app)
     register_ping_handler(app)
     register_button_handler(app)
+    register_music_handlers(app)
 
     print("[YUTA] All handlers registered successfully.")
