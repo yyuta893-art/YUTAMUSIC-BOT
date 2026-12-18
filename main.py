@@ -1,4 +1,3 @@
-
 import logging
 
 from pyrogram import Client, idle
@@ -12,7 +11,6 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
-
 
 if not API_ID or not API_HASH or not BOT_TOKEN:
     raise RuntimeError("Telegram credentials are missing!")
@@ -34,7 +32,13 @@ async def main():
     await app.start()
 
     try:
-        await initialize_voice(app)
+        try:
+            await initialize_voice(app)
+            logging.info("Voice system initialized successfully.")
+
+        except Exception:
+            logging.exception("Voice system failed to initialize.")
+
         logging.info("YUTA MUSIC BOT IS ONLINE!")
 
         await idle()
@@ -42,6 +46,7 @@ async def main():
     finally:
         await stop_voice_system()
         await app.stop()
+
         logging.info("YUTA MUSIC BOT STOPPED.")
 
 
