@@ -11,6 +11,7 @@ from .music import register_music_handlers
 from .admin import register_admin_handlers
 from .lyrics import register_lyrics_handler
 from .owner import register_owner_handlers
+from .sudo import register_sudo_handlers
 
 
 def register_handlers(app):
@@ -23,5 +24,6 @@ def register_handlers(app):
     register_admin_handlers(app)
     register_lyrics_handler(app)
     register_owner_handlers(app)
+    register_sudo_handlers(app)
 
     print("[YUTA] All handlers registered successfully.")
