@@ -12,9 +12,12 @@ async def pause_music(chat_id):
     if voice_call is None:
         return False
 
-    await voice_call.pause_stream(chat_id)
-
-    return True
+    try:
+        await voice_call.pause_stream(chat_id)
+        return True
+    except Exception as error:
+        print(f"Pause error: {error}")
+        return False
 
 
 async def resume_music(chat_id):
@@ -22,9 +25,12 @@ async def resume_music(chat_id):
     if voice_call is None:
         return False
 
-    await voice_call.resume_stream(chat_id)
-
-    return True
+    try:
+        await voice_call.resume_stream(chat_id)
+        return True
+    except Exception as error:
+        print(f"Resume error: {error}")
+        return False
 
 
 async def stop_music(chat_id):
@@ -32,11 +38,13 @@ async def stop_music(chat_id):
     if voice_call is None:
         return False
 
-    await voice_call.leave_call(chat_id)
-
-    music_player.clear_queue(chat_id)
-
-    return True
+    try:
+        await voice_call.leave_call(chat_id)
+        music_player.clear_queue(chat_id)
+        return True
+    except Exception as error:
+        print(f"Stop error: {error}")
+        return False
 
 
 async def skip_music(chat_id):
