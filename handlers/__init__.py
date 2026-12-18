@@ -13,6 +13,7 @@ from .lyrics import register_lyrics_handler
 from .owner import register_owner_handlers
 from .sudo import register_sudo_handlers
 from .broadcast import register_broadcast_handlers
+from .settings import register_settings_handlers
 
 
 def register_handlers(app):
@@ -27,5 +28,6 @@ def register_handlers(app):
     register_owner_handlers(app)
     register_sudo_handlers(app)
     register_broadcast_handlers(app)
+    register_settings_handlers(app)
 
     print("[YUTA] All handlers registered successfully.")
