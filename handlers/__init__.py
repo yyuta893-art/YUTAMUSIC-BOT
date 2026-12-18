@@ -1,8 +1,3 @@
-# =====================================
-#          YUTA MUSIC BOT
-#          HANDLERS PACKAGE
-# =====================================
-
 from .start import register_start_handler
 from .help import register_help_handler
 from .ping import register_ping_handler
@@ -14,6 +9,7 @@ from .owner import register_owner_handlers
 from .sudo import register_sudo_handlers
 from .broadcast import register_broadcast_handlers
 from .settings import register_settings_handlers
+from .maintenance import register_maintenance_handlers
 
 
 def register_handlers(app):
@@ -29,5 +25,6 @@ def register_handlers(app):
     register_sudo_handlers(app)
     register_broadcast_handlers(app)
     register_settings_handlers(app)
+    register_maintenance_handlers(app)
 
     print("[YUTA] All handlers registered successfully.")
