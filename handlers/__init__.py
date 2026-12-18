@@ -1,0 +1,19 @@
+# =====================================
+#          YUTA MUSIC BOT
+#          HANDLERS PACKAGE
+# =====================================
+
+from .start import register_start_handler
+from .help import register_help_handler
+from .ping import register_ping_handler
+from .buttons import register_button_handler
+
+
+def register_handlers(app):
+
+    register_start_handler(app)
+    register_help_handler(app)
+    register_ping_handler(app)
+    register_button_handler(app)
+
+    print("[YUTA] All handlers registered successfully.")
