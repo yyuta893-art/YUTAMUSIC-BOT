@@ -1,3 +1,4 @@
+
 kurigram
 py-tgcalls
 yt-dlp
@@ -6,4 +7,3 @@ aiohttp
 aiofiles
 requests
 motor
-pymongo
