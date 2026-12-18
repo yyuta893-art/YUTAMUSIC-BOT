@@ -1,8 +1,10 @@
+
 # =====================================
 #          YUTA MUSIC BOT
 #          MUSIC HANDLER
 # =====================================
 
+import asyncio
 from pyrogram import filters
 
 from music.player import music_player
@@ -32,11 +34,12 @@ def register_music_handlers(app):
         )
 
         try:
-            track = get_audio_stream(query)
+            track = await asyncio.to_thread(
+                get_audio_stream, query
+            )
 
             position = music_player.add_to_queue(
-                message.chat.id,
-                track
+                message.chat.id, track
             )
 
             await status.edit_text(
@@ -46,8 +49,10 @@ def register_music_handlers(app):
             )
 
         except Exception as error:
+            print(f"Play error: {error}")
+
             await status.edit_text(
-                f"❌ Could not find music.\n{error}"
+                "❌ Could not find music. Please try again."
             )
 
     @app.on_message(filters.command("pause") & filters.group)
@@ -56,8 +61,8 @@ def register_music_handlers(app):
         result = await pause_music(message.chat.id)
 
         await message.reply_text(
-            "⏸ Music paused." if result
-            else "No active voice chat."
+            "⏸ Music paused."
+            if result else "No active voice chat."
         )
 
     @app.on_message(filters.command("resume") & filters.group)
@@ -66,8 +71,8 @@ def register_music_handlers(app):
         result = await resume_music(message.chat.id)
 
         await message.reply_text(
-            "▶️ Music resumed." if result
-            else "No active voice chat."
+            "▶️ Music resumed."
+            if result else "No active voice chat."
         )
 
     @app.on_message(filters.command("skip") & filters.group)
@@ -110,5 +115,5 @@ def register_music_handlers(app):
     async def volume_command(client, message):
 
         await message.reply_text(
-            "🔊 Volume control will be connected soon."
-  )
+            "🔊 Volume control is not connected yet."
+        )
