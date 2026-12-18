@@ -3,12 +3,18 @@
 #             MAIN FILE
 # =====================================
 
-import time
+import logging
 
-from pyrogram import Client
+from pyrogram import Client, idle
 
 from config import API_ID, API_HASH, BOT_TOKEN
 from handlers import register_handlers
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 
 if not API_ID or not API_HASH or not BOT_TOKEN:
@@ -23,20 +29,21 @@ app = Client(
 )
 
 
-START_TIME = time.time()
-
-
 async def main():
 
-    print("Starting YUTA MUSIC BOT...")
+    logging.info("Starting YUTA MUSIC BOT...")
 
     register_handlers(app)
 
     await app.start()
 
-    print("YUTA MUSIC BOT is now ONLINE!")
+    logging.info("YUTA MUSIC BOT IS ONLINE!")
 
-    await app.idle()
+    try:
+        await idle()
+    finally:
+        await app.stop()
+        logging.info("YUTA MUSIC BOT STOPPED.")
 
 
 if __name__ == "__main__":
