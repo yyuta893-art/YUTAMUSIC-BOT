@@ -1,7 +1,3 @@
-# =====================================
-#          YUTA MUSIC BOT
-#             MAIN FILE
-# =====================================
 
 import logging
 
@@ -9,6 +5,7 @@ from pyrogram import Client, idle
 
 from config import API_ID, API_HASH, BOT_TOKEN
 from handlers import register_handlers
+from music.voice import initialize_voice, stop_voice_system
 
 
 logging.basicConfig(
@@ -30,18 +27,20 @@ app = Client(
 
 
 async def main():
-
     logging.info("Starting YUTA MUSIC BOT...")
 
     register_handlers(app)
 
     await app.start()
 
-    logging.info("YUTA MUSIC BOT IS ONLINE!")
-
     try:
+        await initialize_voice(app)
+        logging.info("YUTA MUSIC BOT IS ONLINE!")
+
         await idle()
+
     finally:
+        await stop_voice_system()
         await app.stop()
         logging.info("YUTA MUSIC BOT STOPPED.")
 
